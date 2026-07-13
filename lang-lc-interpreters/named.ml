@@ -134,5 +134,5 @@ let rec normalise (e : expr) : expr =
   | Fun_app (head, arg) -> begin
       match eval head with
       | Fun_lit (x, body) -> normalise (subst (x, normalise arg) body)
-      | head -> Fun_app (head, normalise arg)
+      | head -> Fun_app (normalise head, normalise arg)
   end
